@@ -293,8 +293,8 @@ addEventListener('keydown',e=>{K[e.code]=1;if(e.code==='KeyT')todSpeed=todSpeed>
 addEventListener('mousemove',e=>{if(document.pointerLockElement!==cv)return;rig.rotation.y-=e.movementX*.0022;cam.rotation.x=THREE.MathUtils.clamp(cam.rotation.x-e.movementY*.0022,-1.5,1.5)});
 cv.addEventListener('mousedown',e=>{if(!started)return;if(document.pointerLockElement!==cv&&cv.requestPointerLock)try{cv.requestPointerLock()}catch(_){}if(e.button===0)fire(0);if(e.button===2)fire(1)});
 addEventListener('mouseup',e=>{if(e.button===0)release(0);if(e.button===2)release(1)});addEventListener('contextmenu',e=>e.preventDefault());
-if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{if(ok){const b=document.getElementById('vr');b.hidden=false;
- b.onclick=()=>navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(s=>{if(QUEST){rd.xr.setFramebufferScaleFactor(.8);rd.xr.setFoveation(1)}rd.xr.setSession(s);begin();s.addEventListener('end',()=>{st.hidden=false})})}});
+const _dg=document.createElement('div');_dg.style.cssText='font:12px monospace;opacity:.85;max-width:90vw';_dg.textContent=navigator.xr?'VR check: asking the browser...':'VR check: WebXR is missing. secure='+isSecureContext+(top!==self?' (inside a frame)':'');document.getElementById('start').appendChild(_dg);if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{_dg.textContent='VR check: '+(ok?'supported':'browser says immersive VR is NOT supported');if(ok){const b=document.getElementById('vr');b.hidden=false;
+ b.onclick=()=>navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(s=>{if(QUEST){rd.xr.setFramebufferScaleFactor(.8);rd.xr.setFoveation(1)}rd.xr.setSession(s);begin();s.addEventListener('end',()=>{st.hidden=false})})}}).catch(e=>{_dg.textContent='VR check error: '+e});
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight);ppSize()});
 
 /* ---------- sky dome, environment reflections, sun + shadows ---------- */
