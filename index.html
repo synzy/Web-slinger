@@ -1318,11 +1318,12 @@ if(GR.ok){GR.rt=new THREE.WebGLRenderTarget(4,4,{minFilter:THREE.LinearFilter,ma
   'vec3 g=c*mix(vec3(.9,1.,1.12),vec3(1.08,1.,.9),smoothstep(.12,.75,l));g=mix(vec3(dot(g,vec3(.299,.587,.114))),g,.92);g=mix(g,g*g*(3.-2.*g),.7);g=pow(max(g,vec3(0.)),vec3(1.1));'+
   'g*=mix(1.,1.-smoothstep(.25,.85,length(q)),.45);g+=(hs(vU*vec2(1920.,1080.)+tm)-.5)*.035*(1.-l);gl_FragColor=vec4(mix(c,g,k),1.);}',{t:{value:null},tm:{value:0},k:{value:1}})}
 /* city lights in the environment map: glass facades and wet roads now reflect a glowing skyline instead of an empty sky */
-{const glowM=new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,.75,.3),side:THREE.DoubleSide,fog:false,depthWrite:false});
+{const glowM=new THREE.MeshBasicMaterial({color:new THREE.Color(1.1,.5,.2),side:THREE.DoubleSide,fog:false,depthWrite:false});
  const gb=new THREE.Mesh(new THREE.CylinderGeometry(46,46,7,32,1,true),glowM);gb.position.y=-.5;envSc.add(gb);
- const gp=[],gcl=[];for(let k=0;k<800;k++){const a=Math.random()*6.283,e=Math.random()*.36-.06,r=47,t=Math.random(),c=t<.6?[6,4,2]:t<.8?[5,5,6]:t<.9?[6,1,3]:[1,5,5];gp.push(Math.cos(a)*r*Math.cos(e),Math.sin(e)*r,Math.sin(a)*r*Math.cos(e));gcl.push(c[0],c[1],c[2])}
- const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));gg.setAttribute('color',new THREE.Float32BufferAttribute(gcl,3));
- envSc.add(new THREE.Points(gg,new THREE.PointsMaterial({size:1.4,vertexColors:true,sizeAttenuation:true,fog:false,depthWrite:false,blending:THREE.AdditiveBlending})))}
+ const NQ=800,qi=new THREE.InstancedMesh(new THREE.PlaneGeometry(.7,.7),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,fog:false,depthWrite:false,blending:THREE.AdditiveBlending}),NQ),Do=new THREE.Object3D(),Cq=new THREE.Color();
+ for(let k=0;k<NQ;k++){const a=Math.random()*6.283,e=Math.random()*.36-.06,r=47,t=Math.random(),c=t<.6?[4,2.6,1.3]:t<.8?[3,3,3.6]:t<.9?[4,.7,2]:[.7,3.2,3.2];
+  Do.position.set(Math.cos(a)*r*Math.cos(e),Math.sin(e)*r,Math.sin(a)*r*Math.cos(e));Do.lookAt(0,0,0);Do.updateMatrix();qi.setMatrixAt(k,Do.matrix);qi.setColorAt(k,Cq.setRGB(c[0],c[1],c[2]))}
+ qi.frustumCulled=false;envSc.add(qi)}
 /* soft light cones under every street lamp */
 let LCM=null;
 if(!(QUEST||matchMedia('(pointer:coarse)').matches)){const gc=document.createElement('canvas');gc.width=4;gc.height=128;const g=gc.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);
