@@ -20,11 +20,37 @@ canvas{touch-action:none}
 #start h1{margin:0;font-size:clamp(34px,8vw,72px);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 34px rgba(230,36,41,.75),0 2px 10px #000}
 button{font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:4px;background:var(--red);color:#fff;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#start{align-items:flex-start;text-align:left;padding:0 max(24px,6vw);background:linear-gradient(90deg,rgba(5,8,18,.88) 0%,rgba(5,8,18,.55) 45%,rgba(5,8,18,.05) 80%),linear-gradient(0deg,rgba(5,8,18,.75),transparent 35%);overflow:hidden}
+#start .web{position:absolute;right:-8vmin;top:-8vmin;width:70vmin;height:70vmin;opacity:.3;pointer-events:none;animation:wspin 140s linear infinite}
+@keyframes wspin{to{transform:rotate(360deg)}}
+#start>*:not(.web){position:relative}
+#start .ey{font:700 12px/1 system-ui,sans-serif;letter-spacing:.42em;color:#ff6b70;text-transform:uppercase}
+#start h1{font:italic 900 clamp(44px,11vw,128px)/.9 Impact,'Arial Black','Helvetica Neue',sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:0;transform:skew(-6deg);text-shadow:0 0 40px rgba(230,36,41,.7),4px 4px 0 #1b3a8a,0 6px 24px #000}
+#start h1 span{color:#e62429}
+#start .tag{font-size:clamp(14px,2.2vw,20px);max-width:34ch;opacity:.92}
+#start .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+#start .btns button{padding:16px 34px;font-size:18px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .15s,filter .15s}
+#start .btns button:hover{transform:translateY(-2px);filter:brightness(1.15)}
+#start #vr{background:#1b3a8a}
+#start .chips{display:flex;flex-wrap:wrap;gap:8px;max-width:640px;margin-top:10px}
+#start .chips span{font-size:12px;padding:6px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3px;letter-spacing:.04em}
+#start .chips b{color:#ff8a8e}
+#start #mpb{background:#2c3550}
+#mpp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:560px}
+#start input{font:inherit;padding:10px 12px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:3px;width:150px}
+#mpp button{padding:10px 16px}
+#mpst{flex-basis:100%;font-size:13px;min-height:1.2em;opacity:.9}
+@media(max-width:640px){#start{align-items:center;text-align:center}#start .chips{justify-content:center}}
+
 </style>
 <div id="hud"><b id="spd">0</b> m/s &nbsp; alt <span id="alt">0</span> m &nbsp; webs <span id="wb">0</span> &nbsp; tension <span id="tn">0</span></div>
 <div id="help">Desktop: click to lock mouse · LMB / RMB web left / right · hold Shift to reel or stick to walls · WASD move and steer · Space jump · arrow keys look if the mouse won't lock · T time of day · R restart the ring run · C third/first person · Shift = sprint (ground) / grab walls (air) · run at a wall fast to wall-run · run into ledges to vault · V rain · Space in the air or F = flip trick.<br>VR: trigger = web from that wrist · grip = reel / stick to walls · left stick move · right stick snap-turn · A/X jump · B/Y restart.</div>
-<div id="start"><h1>Webslinger</h1><div style="font-size:13px;opacity:.9;max-width:560px;line-height:1.6">WASD move · mouse aim · LMB / RMB shoot webs · Shift reel and grab walls · Space jump · Space in the air or F flip · C camera · T time of day · V rain · R restart</div><p>Manhattan-scaled city. Fly the Ring Run up Fifth Avenue. Touch, keyboard or WebXR.<br>Touch: left thumb moves, right thumb looks, Web L/R to swing, Reel to pull in or stick to walls.</p>
-<button id="play">Play on screen</button><button id="vr" hidden>Enter VR</button></div>
+<div id="start"><svg class="web" viewBox="-100 -100 200 200" fill="none" stroke="#fff" stroke-width=".5"><line x1="0" y1="0" x2="100.0" y2="0.0"/><line x1="0" y1="0" x2="86.6" y2="50.0"/><line x1="0" y1="0" x2="50.0" y2="86.6"/><line x1="0" y1="0" x2="0.0" y2="100.0"/><line x1="0" y1="0" x2="-50.0" y2="86.6"/><line x1="0" y1="0" x2="-86.6" y2="50.0"/><line x1="0" y1="0" x2="-100.0" y2="0.0"/><line x1="0" y1="0" x2="-86.6" y2="-50.0"/><line x1="0" y1="0" x2="-50.0" y2="-86.6"/><line x1="0" y1="0" x2="-0.0" y2="-100.0"/><line x1="0" y1="0" x2="50.0" y2="-86.6"/><line x1="0" y1="0" x2="86.6" y2="-50.0"/><polygon points="14.0,0.0 12.1,7.0 7.0,12.1 0.0,14.0 -7.0,12.1 -12.1,7.0 -14.0,0.0 -12.1,-7.0 -7.0,-12.1 -0.0,-14.0 7.0,-12.1 12.1,-7.0"/><polygon points="30.0,0.0 26.0,15.0 15.0,26.0 0.0,30.0 -15.0,26.0 -26.0,15.0 -30.0,0.0 -26.0,-15.0 -15.0,-26.0 -0.0,-30.0 15.0,-26.0 26.0,-15.0"/><polygon points="50.0,0.0 43.3,25.0 25.0,43.3 0.0,50.0 -25.0,43.3 -43.3,25.0 -50.0,0.0 -43.3,-25.0 -25.0,-43.3 -0.0,-50.0 25.0,-43.3 43.3,-25.0"/><polygon points="74.0,0.0 64.1,37.0 37.0,64.1 0.0,74.0 -37.0,64.1 -64.1,37.0 -74.0,0.0 -64.1,-37.0 -37.0,-64.1 -0.0,-74.0 37.0,-64.1 64.1,-37.0"/><polygon points="100.0,0.0 86.6,50.0 50.0,86.6 0.0,100.0 -50.0,86.6 -86.6,50.0 -100.0,0.0 -86.6,-50.0 -50.0,-86.6 -0.0,-100.0 50.0,-86.6 86.6,-50.0"/></svg>
+<div class="ey">Swing &middot; Flip &middot; Stop the heist</div>
+<h1>Web<span>slinger</span></h1>
+<div class="tag">Manhattan is yours. Run the Ring Run up Fifth Avenue and stop the robberies before the crooks get away.</div>
+<div class="btns"><button id="play">Play</button><button id="vr">Enter VR</button><button id="mpb">Multiplayer</button></div><div id="mpp" hidden><input id="mpn" placeholder="Your name" maxlength="14"><input id="mpc" placeholder="Room code" maxlength="12"><button id="mpg">Host / Join</button><div id="mpst"></div></div>
+<div class="chips"><span><b>WASD</b> move</span><span><b>Mouse</b> aim</span><span><b>LMB / RMB</b> webs</span><span><b>Shift</b> reel &amp; wall-grab</span><span><b>Space</b> jump, flip in air</span><span><b>F</b> flip</span><span><b>C</b> camera</span><span><b>T</b> time &middot; <b>V</b> rain</span></div></div>
 <div id="cross" hidden></div><div id="jr" hidden></div>
 <div id="tb" hidden><button id="bL">Web L</button><button id="bR">Web R</button><button id="bS" class="b">Reel</button><button id="bJ" class="b">Jump</button></div>
 <script>onerror=(m,u,l)=>{const s=document.getElementById('start');if(s)s.insertAdjacentHTML('beforeend','<p style="color:#f88;font-size:12px;max-width:90vw">Error: '+m+' (line '+l+')</p>')}</script>
@@ -33,15 +59,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(!window.THREE)document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script>if(!window.THREE)document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>if(typeof Peer==='undefined')document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
 <script>if(!window.THREE){var _s=document.getElementById('start');if(_s)_s.insertAdjacentHTML('beforeend','<p style="color:#ffb;font-size:14px;max-width:90vw">Could not download the 3D engine (three.js) from any CDN. Check your internet connection / ad-blocker, or open this file in a normal browser tab.</p>')}</script>
 <script>
-const V3=THREE.Vector3,QUEST=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent);
+const V3=THREE.Vector3,QUEST=/OculusBrowser|Quest|Pico|Oculus/i.test(navigator.userAgent)||(()=>{try{const c=document.createElement('canvas'),g=c.getContext('webgl'),e=g&&g.getExtension('WEBGL_debug_renderer_info');return !!(e&&/Adreno/i.test(g.getParameter(e.UNMASKED_RENDERER_WEBGL)))}catch(_){return false}})();
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,QUEST?.3:.1,QUEST?3500:5000);
 const rig=new THREE.Group();rig.add(cam);sc.add(rig);cam.position.y=1.7;
 const rd=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:!QUEST});rd.setPixelRatio(Math.min(devicePixelRatio,QUEST?1:2));
 rd.setSize(innerWidth,innerHeight);rd.xr.enabled=true;rd.outputEncoding=THREE.sRGBEncoding;rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=1.25;rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;rd.xr.setReferenceSpaceType('local-floor');rd.xr.setFramebufferScaleFactor(1.25);rd.xr.addEventListener('sessionstart',()=>{try{rd.xr.setFoveation(.55)}catch(e){}});
-document.body.appendChild(rd.domElement);if(QUEST)rd.shadowMap.enabled=false;
+document.body.appendChild(rd.domElement);rd.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast.textContent='Graphics memory ran out. Reload the page.';toast.style.opacity=1;msgT=30}catch(_){}});if(QUEST)rd.shadowMap.enabled=false;
 
 /* ---------- textures ---------- */
 function facade(lit){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
@@ -62,9 +90,9 @@ function styleTex(s){
  const base=['#b9b0a2','#26333f','#c9c2b0','#bfb7a5','#9d9a96','#a98f7e','#26333f','#a9735a'];
  const paint=(PH,HH)=>{let sd=s*97+13;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
   g.fillStyle=s===9?'#2e2e30':base[s];g.fillRect(0,0,256,256);bh.fillStyle='#808080';bh.fillRect(0,0,256,256);e.fillStyle='#000';e.fillRect(0,0,256,256);q.fillStyle='rgb(0,205,0)';q.fillRect(0,0,256,256);
-  const W=(x,y,w,h,col,lit)=>{g.fillStyle=col;g.fillRect(x,y,w,h);bh.fillStyle='#181818';bh.fillRect(x,y,w,h);if(lit){e.fillStyle=lit;e.fillRect(x,y,w,h)}q.fillStyle='rgb(0,16,235)';q.fillRect(x,y,w,h)};
+  const W=(x,y,w,h,col,lit)=>{g.fillStyle=col;g.fillRect(x,y,w,h);bh.fillStyle='#181818';bh.fillRect(x,y,w,h);if(lit){e.fillStyle=lit;e.fillRect(x,y,w,h)}q.fillStyle='rgb(0,6,250)';q.fillRect(x,y,w,h)};
   const D=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);bh.fillStyle='#d8d8d8';bh.fillRect(x,y,w,h)};
-  const lit=()=>rr()<.6?F[rr()*5|0]:0,gl=()=>['#3a566f','#2e4a60','#45637d','#52708a'][rr()*4|0];
+  const lit=()=>rr()<.28?F[rr()*5|0]:0,gl=()=>['#7f9db8','#6e90ab','#8aa8c0','#9ab5ca'][rr()*4|0];
   if(PH){for(let ty=0;ty<4;ty++)for(let tx=0;tx<4;tx++){g.drawImage(PH,tx*64,ty*64,64,64);HH&&bh.drawImage(HH,tx*64,ty*64,64,64)}}
   else if(s===0||s===5||s===7){const mo=s===7?'#7d4a38':'#8a7f73';for(let y=0;y<256;y+=6){D(0,y,256,1,mo);for(let x=(y/6%2)*8;x<256;x+=16)D(x,y,1,6,mo)}}
   if(s===9){for(let x=0;x<4;x++){D(x*64+2,171,60,85,'#3a3a3d');const hu='hsl('+(rr()*360|0)+',70%,50%)',lt=F[rr()*5|0];W(x*64+6,193,52,58,'#c9dbe8',lt);W(x*64+6,176,52,14,hu,hu)}}
@@ -293,8 +321,12 @@ addEventListener('keydown',e=>{K[e.code]=1;if(e.code==='KeyT')todSpeed=todSpeed>
 addEventListener('mousemove',e=>{if(document.pointerLockElement!==cv)return;rig.rotation.y-=e.movementX*.0022;cam.rotation.x=THREE.MathUtils.clamp(cam.rotation.x-e.movementY*.0022,-1.5,1.5)});
 cv.addEventListener('mousedown',e=>{if(!started)return;if(document.pointerLockElement!==cv&&cv.requestPointerLock)try{cv.requestPointerLock()}catch(_){}if(e.button===0)fire(0);if(e.button===2)fire(1)});
 addEventListener('mouseup',e=>{if(e.button===0)release(0);if(e.button===2)release(1)});addEventListener('contextmenu',e=>e.preventDefault());
-const _dg=document.createElement('div');_dg.style.cssText='font:12px monospace;opacity:.85;max-width:90vw';_dg.textContent=navigator.xr?'VR check: asking the browser...':'VR check: WebXR is missing. secure='+isSecureContext+(top!==self?' (inside a frame)':'');document.getElementById('start').appendChild(_dg);if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{_dg.textContent='VR check: '+(ok?'supported':'browser says immersive VR is NOT supported');if(ok){const b=document.getElementById('vr');b.hidden=false;
- b.onclick=()=>navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(s=>{if(QUEST){rd.xr.setFramebufferScaleFactor(.8);rd.xr.setFoveation(1)}rd.xr.setSession(s);begin();s.addEventListener('end',()=>{st.hidden=false})})}}).catch(e=>{_dg.textContent='VR check error: '+e});
+const _dg=document.createElement('div');_dg.style.cssText='font:13px/1.4 monospace;opacity:.9;max-width:90vw';document.getElementById('start').appendChild(_dg);
+const _vb=document.getElementById('vr'),_pub='https://synzy.github.io/Web-slinger/';
+_vb.hidden=false;
+if(!navigator.xr)_dg.textContent='VR is not available here. '+(location.protocol==='file:'?'This file was opened from storage. ':'')+'Open '+_pub+' in Meta Quest Browser instead.';
+_vb.onclick=()=>{if(!navigator.xr){_dg.textContent='VR is not available here. Open '+_pub+' in Meta Quest Browser (not a downloaded file).';return}
+ navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(s=>{if(QUEST){rd.xr.setFramebufferScaleFactor(.8);rd.xr.setFoveation(1)}rd.xr.setSession(s);begin();s.addEventListener('end',()=>{st.hidden=false})}).catch(e=>{_dg.textContent='Could not start VR: '+e})};
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight);ppSize()});
 
 /* ---------- sky dome, environment reflections, sun + shadows ---------- */
@@ -315,7 +347,7 @@ function skyLight(dt){tod=(tod+todSpeed*dt)%1;const a=tod*Math.PI*2,s=Math.sin(a
  sc.fog.color.copy(skyU.hor.value);
  hemi.intensity=.1+.4*k;sun.intensity=Math.pow(Math.max(0,s),.6)*3.2;sun.color.setRGB(1,.95-.35*dusk,.85-.55*dusk);
  sun.position.copy(p).addScaledVector(L,600);sun.target.position.copy(p);
- const nf=Math.max(THREE.MathUtils.clamp(1-k*1.2,0,1),RNv*.55);styleMats.forEach(m=>m.emissiveIntensity=nf*4.5);lampM.opacity=nf;stripM.color.setRGB(.2+.8*nf,.2+.44*nf,.2);skyM.position.copy(rig.position);
+ const nf=Math.max(THREE.MathUtils.clamp(1-k*1.2,0,1),RNv*.55);styleMats.forEach(m=>m.emissiveIntensity=nf*1.3);lampM.opacity=nf;stripM.color.setRGB(.2+.8*nf,.2+.44*nf,.2);skyM.position.copy(rig.position);
  if(Math.abs(tod-envT)>.008){envT=tod;const xe=rd.xr.enabled;rd.xr.enabled=false;const rt=pm.fromScene(envSc);rd.xr.enabled=xe;if(envRT)envRT.dispose();envRT=rt;sc.environment=rt.texture}}
 /* photo-based ground textures */
 function groundTex(k,mesh,rx,rz,col){loadTX(k,im=>{const t=new THREE.Texture(im);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,rz);t.encoding=THREE.sRGBEncoding;t.anisotropy=16;t.needsUpdate=true;mesh.material.map=t;mesh.material.color.set(col);mesh.material.needsUpdate=true})}
@@ -642,7 +674,7 @@ function waterCheck(){if(!grounded||p.y>1.05)return;const x=p.x,z=p.z;
 /* ---------- game feel ---------- */
 let shake=0,stepT=0,prS=1,adT=0,adA=.016;const PR0=Math.min(devicePixelRatio,2),Rv=new V3();
 function feel(dt,vy0,g0){const xr=rd.xr.isPresenting;
- if(grounded&&!g0&&vy0<-9){shake=Math.min(.5,-vy0*.02);puff(160,Math.min(.9,-vy0/30)+.1,.3)}
+ if(grounded&&!g0&&vy0<-9){shake=Math.min(.5,-vy0*.02);LND=Math.max(LND,Math.min(1,-vy0*.03));puff(160,Math.min(.9,-vy0/30)+.1,.3)}
  shake=Math.max(0,shake-dt*1.4);waterCheck();
  if(!xr){cam.position.y=1.7-shake*Math.min(1,shake*4);
   Rv.set(Math.cos(rig.rotation.y),0,-Math.sin(rig.rotation.y));const air=!grounded&&!crawl?1:.25,tg=THREE.MathUtils.clamp(-v.dot(Rv)/55,-.22,.22)*air-(WRn?(WRn.x*Rv.x+WRn.z*Rv.z)*.2:0);cam.rotation.z+=(tg-cam.rotation.z)*Math.min(1,dt*4)}
@@ -688,7 +720,7 @@ function mkHero(){const g=new THREE.Group(),H={g,wr:[null,null],hands:[],boot:[]
   const ch=ad(hd,Bx(.012,.05,.02),dkM,s*.078,-.045,.092);ch.rotation.y=s*.55;const ch2=ad(hd,Bx(.012,.05,.02),dkM,s*.062,-.045,.1);ch2.rotation.y=s*.45}
  ad(hd,Bx(.22,.02,.05),dkM,0,.058,.1);ad(hd,Bx(.012,.07,.03),dkM,0,0,.126);ad(hd,Bx(.07,.02,.04),gold,0,-.118,.085);ad(hd,Oc(.022),gold,0,.095,.11,.8,1.3,.4);return H}
 const HER=mkHero(),HR=HER.g;HR.rotation.order='YXZ';HR.visible=false;sc.add(HR);HR.traverse(o=>{if(o.isMesh)o.castShadow=true});
-let hy=0,hph=0,HRB=0;
+let hy=0,hph=0,HRB=0,LND=0;
 const FX={on:false,t:0,d:.8,a:0,spin:false,n:0};
 function startFlip(){if(FX.on||grounded||crawl||MT)return;FX.on=true;FX.t=0;FX.n++;FX.d=.75+Math.min(.3,v.length()/160);FX.spin=FX.n%3===0;v.y+=2;say(FX.spin?'CORKSCREW':'FLIP');SY.run+=250}
 function flipStep(dt){if(!FX.on){FX.a=0;return}FX.t+=dt;const u=Math.min(1,FX.t/FX.d);FX.a=(u*u*(3-2*u)*.6+u*.4)*6.2832;if(u>=1||grounded||crawl||MT){FX.on=false;FX.a=0}}
@@ -699,17 +731,17 @@ function ik(a,f,T,pole,L1,L2){const S=a.position;ikA.copy(T).sub(S);let L=Math.m
  const ca=(L1*L1+L*L-L2*L2)/(2*L1*L),sa=Math.sqrt(Math.max(0,1-ca*ca));ikB.copy(pole).addScaledVector(ikA,-pole.dot(ikA));if(ikB.lengthSq()<1e-4)ikB.set(0,0,1);ikB.normalize();
  ikC.copy(ikA).multiplyScalar(L1*ca).addScaledVector(ikB,L1*sa);a.quaternion.setFromUnitVectors(dnV,ikE.copy(ikC).normalize());
  ikE.copy(T).sub(S).sub(ikC);if(ikE.lengthSq()<1e-6)ikE.set(0,-1,0);ikE.normalize();ikQ.setFromUnitVectors(dnV,ikE);f.quaternion.copy(a.quaternion).invert().multiply(ikQ)}
-function heroStep(dt){flipStep(dt);const xr=rd.xr.isPresenting,pre=!started&&!xr;
+function heroStep(dt){flipStep(dt);LND=Math.max(0,LND-dt*2.2);const xr=rd.xr.isPresenting,pre=!started&&!xr;
  if(pre){rig.rotation.y+=dt*.5;rig.position.set(p.x,p.y-1,p.z)}
  const fp=!TP.on&&!pre&&!xr;HR.visible=xr?started:true;HER.hd.visible=TP.on||pre;HER.hands.forEach(h=>h.visible=!xr);
  const hs=Math.hypot(v.x,v.z),mnt=!!MT,gr=grounded&&!crawl&&!mnt,gait=gr||!!WRn,t=performance.now()/1000;cam.getWorldDirection(CPd);
  if(xr){cam.getWorldPosition(CPo);const d=ang(hy,Math.atan2(CPd.x,CPd.z));if(Math.abs(d)>.9||hs>1)hy+=d*Math.min(1,dt*(hs>1?8:3));HR.position.set(CPo.x-Math.sin(hy)*.12,rig.position.y,CPo.z-Math.cos(hy)*.12)}
  else{let ty=pre?rig.rotation.y:Math.atan2(CPd.x,CPd.z);if(!pre&&(crawl||mnt)&&wall)ty=Math.atan2(-wall.n.x,-wall.n.z);else if(TP.on&&hs>3)ty=Math.atan2(v.x,v.z);
   hy+=ang(hy,ty)*Math.min(1,dt*(fp?18:10));const off=fp?(crawl||mnt?.1:.2):0;HR.position.set(p.x-Math.sin(hy)*off,p.y-1,p.z-Math.cos(hy)*off)}
- HR.rotation.y=hy+(FX.on&&FX.spin?FX.a:0);HER.hd.rotation.x=sm(HER.hd.rotation.x,rainOn&&!FX.on&&grounded?.5:0,dt*3);HR.scale.y=1+Math.sin(performance.now()/1000*2.2)*.005*(1-Math.min(1,hs/4));const run=gait?Math.min(1,hs/10):0;if(gait)hph+=hs*dt*(hs>9?.95:hs>5?1.3:1.9);
+ HR.rotation.y=hy+(FX.on&&FX.spin?FX.a:0);HER.hd.rotation.x=sm(HER.hd.rotation.x,rainOn&&!FX.on&&grounded?.5:0,dt*3);HER.hd.rotation.y=sm(HER.hd.rotation.y,(grounded&&hs<.5&&!FX.on)?Math.sin(performance.now()/1000*.6)*.45:0,dt*2);HR.scale.y=1+Math.sin(performance.now()/1000*2.2)*.005*(1-Math.min(1,hs/4));const run=gait?Math.min(1,hs/10):0;if(gait)hph+=hs*dt*(hs>9?.95:hs>5?1.3:1.9);
  let wside=0;if(WRn){const rx=-Math.cos(hy),rz=Math.sin(hy);wside=-(WRn.x*rx+WRn.z*rz)>0?1:-1}
- const nl=xr||fp;HRB=sm(HRB,nl?0:(gr?.14*run+(rainOn?.16:0):(!grounded&&!crawl?THREE.MathUtils.clamp(v.length()/60,0,1)*.7:0)),dt*6);HR.rotation.x=HRB+FX.a;HR.rotation.z=sm(HR.rotation.z,nl?0:(WRn?wside*.38:(!grounded&&!crawl?THREE.MathUtils.clamp((-v.x*Math.cos(hy)+v.z*Math.sin(hy))/40,-.5,.5):0)),dt*8);
- {const cx=.98*Math.sin(HR.rotation.x),cz=.98*Math.sin(HR.rotation.z);HR.position.x+=-Math.sin(hy)*cx+Math.cos(hy)*cz;HR.position.z+=-Math.cos(hy)*cx-Math.sin(hy)*cz;HR.position.y+=.98*(2-Math.cos(HR.rotation.x)-Math.cos(HR.rotation.z))}
+ const nl=xr||fp;HRB=sm(HRB,nl?0:(gr?.14*run+(rainOn?.16:0):(!grounded&&!crawl?((webs[0]||webs[1])?THREE.MathUtils.clamp(v.length()/60,0,1)*-.35+.12:THREE.MathUtils.clamp(v.length()/60,0,1)*.7):0)),dt*6);HR.rotation.x=HRB+FX.a;HR.rotation.z=sm(HR.rotation.z,nl?0:(WRn?wside*.38:(!grounded&&!crawl?THREE.MathUtils.clamp((-v.x*Math.cos(hy)+v.z*Math.sin(hy))/40,-.5,.5):0)),dt*8);
+ {const cx=.98*Math.sin(HR.rotation.x),cz=.98*Math.sin(HR.rotation.z);HR.position.x+=-Math.sin(hy)*cx+Math.cos(hy)*cz;HR.position.z+=-Math.cos(hy)*cx-Math.sin(hy)*cz;HR.position.y+=.98*(2-Math.cos(HR.rotation.x)-Math.cos(HR.rotation.z));HR.position.y-=LND*.3}
  HR.updateMatrixWorld(true);
  /* legs: foot-planted gait IK */
  HER.l.forEach((l,i)=>{const s=i?-1:1,ph=hph+(i?Math.PI:0),sn=Math.sin(ph),stride=.1+.3*run;let X=s*.11,Y=.07,Z=.02;
@@ -717,7 +749,7 @@ function heroStep(dt){flipStep(dt);const xr=rd.xr.isPresenting,pre=!started&&!xr
   else if(crawl){const c=Math.sin(cph+(i?0:Math.PI));Y=.5+.25*Math.max(0,c);Z=.38;X=s*.13}
   else if(mnt){Y=i?.12:.75;Z=i?-.05:.4}
   else if(!grounded){if(webs[0]||webs[1]){Y=i?.55:.2;Z=i?-.05:-.32;X=s*.12}else{Y=.42;Z=i?-.2:.22;X=s*.14}}
-  ikE.set(X,Y,Z);ik(l,HER.k[i],ikE,PF,.5,.5);HER.boot[i].quaternion.copy(l.quaternion).multiply(HER.k[i].quaternion).invert()});
+  ikE.set(X,Y+LND*.3,Z);ik(l,HER.k[i],ikE,PF,.5,.5);HER.boot[i].quaternion.copy(l.quaternion).multiply(HER.k[i].quaternion).invert()});
  /* arms: IK to controllers (VR) or contextual targets, smoothed */
  HER.a.forEach((a,i)=>{const sg=i?-1:1,S=a.position,ph=hph+(i?0:Math.PI),w=webs[i];
   if(xr&&ctl[i]){ctl[i].getWorldPosition(des);HR.worldToLocal(des)}
@@ -790,7 +822,7 @@ function wxOff(){if(wxFBdone)return;wxFBdone=true;WXM.forEach(m=>{const o=m.user
  lm.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(QUEST?'#define ROAD_LOW\n':'')+GC).replace('#include <map_fragment>','#include <map_fragment>\n'+GA).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+GB).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+GCn)};
  roadFBdone=true;roadFB();L(RDA,im=>{lm.map=mk(im,1);lm.needsUpdate=true});L(RDH,im=>{lm.bumpMap=mk(im,0);lm.needsUpdate=true})}
-sc.traverse(o=>{const m=o.material;(Array.isArray(m)?m:[m]).forEach(x=>{if(x&&x.isMeshStandardMaterial&&x!==land.material&&!x.userData.ei){x.userData.ei=1;x.envMapIntensity*=.5}})});land.material.envMapIntensity=.45;
+sc.traverse(o=>{const m=o.material;(Array.isArray(m)?m:[m]).forEach(x=>{if(x&&x.isMeshStandardMaterial&&x!==land.material&&!x.userData.ei){x.userData.ei=1;x.envMapIntensity*=.5}})});land.material.envMapIntensity=.45;styleMats.forEach(m=>m.envMapIntensity=2.4);
 /* ---- surface realism v3: one shared procedural weathering library for facades, sidewalks, grass, water, foliage, road paint ---- */
 {
 const WL=`
@@ -973,15 +1005,52 @@ const PL=QUEST?[]:[0,1,2].map(()=>{const l=new THREE.PointLight(0xffb468,0,42,2)
  window.UPM={neoM,shM,bdM}}
 function upStep(dt){const nf=lampM.opacity;strips.visible=nf>.04;camB.hidden=!started;mmDraw();uiStep();qB.hidden=!started||rd.xr.isPresenting;heroStep(dt);{const z=Math.min(320,Math.max(110,90+p.y*.7));if(Math.abs(z-shc.right)>4){shc.left=shc.bottom=-z;shc.right=shc.top=z;shc.updateProjectionMatrix()}}
  bulbM.color.setRGB(.45+nf*8,.4+nf*5,.3+nf*2.4);poolM.opacity=nf*.5;poolMesh.visible=nf>.02;
- UPM.neoM.color.setScalar(.15+nf*3.2);UPM.shM.color.setScalar(.3+nf*2.2);UPM.bdM.color.setScalar(.1+nf*3);
+ UPM.neoM.color.setScalar(.15+nf*1.0);UPM.shM.color.setScalar(.3+nf*1.0);UPM.bdM.color.setScalar(.1+nf*.9);
  if(PL.length){plT-=dt;if(plT<=0){plT=.35;const b=[[1e9,0],[1e9,0],[1e9,0]];for(let k=0;k<NL;k++){const dx=LH[k*2]-p.x,dz=LH[k*2+1]-p.z,d=dx*dx+dz*dz;if(d<b[2][0]){b[2]=[d,k];b.sort((a,c)=>a[0]-c[0])}}PL.forEach((l,i)=>l.position.set(LH[b[i][1]*2],6.2,LH[b[i][1]*2+1]))}
   PL.forEach(l=>l.intensity=p.y<60?nf*40:0)}}
 
+/* ---------- multiplayer: WebRTC rooms through PeerJS, the first player is the host and relays ---------- */
+const MP={peer:null,conns:[],host:false,id:null,P:{},nm:'Swinger'+(100+(Math.random()*900|0)),acc:0};
+const mpEl=id=>document.getElementById(id),mpSay=t=>{const e=mpEl('mpst');if(e)e.textContent=t;try{if(started)say(t)}catch(_){}};
+function mpRemote(id,name){const H=mkHero();H.g.rotation.order='YXZ';sc.add(H.g);
+ const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(11,16,32,.75)';x.fillRect(0,0,256,64);x.fillStyle='#fff';x.font='bold 30px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(name,128,34);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true,fog:false}));sp.scale.set(1.8,.45,1);sp.position.set(0,2.5,0);sp.renderOrder=30;H.g.add(sp);
+ const r={H,x:0,y:0,z:0,h:0,tx:0,ty:0,tz:0,th:0,fa:0,seen:performance.now(),n:name,init:false};MP.P[id]=r;mpSay(name+' joined');return r}
+function mpDrop(id){const r=MP.P[id];if(!r)return;sc.remove(r.H.g);delete MP.P[id];mpSay((r.n||'A player')+' left')}
+function mpGot(d,from){if(!d)return;
+ if(d.t==='s'&&d.id&&d.id!==MP.id){if(from)from.__pid=d.id;const r=MP.P[d.id]||mpRemote(d.id,String(d.n||'Swinger').slice(0,14));
+  r.tx=d.x;r.ty=d.y;r.tz=d.z;r.th=d.h;r.fa=d.a||0;r.seen=performance.now();if(!r.init){r.x=d.x;r.y=d.y;r.z=d.z;r.h=d.h;r.init=true}
+  if(MP.host)for(const o of MP.conns)if(o!==from&&o.open)try{o.send(d)}catch(_){}}
+ else if(d.t==='l')mpDrop(d.id)}
+function mpConn(c){c.on('open',()=>{MP.conns.push(c);mpSay(MP.host?'A friend connected':'Connected to the room')});
+ c.on('data',d=>mpGot(d,c));
+ c.on('close',()=>{MP.conns=MP.conns.filter(o=>o!==c);if(c.__pid){mpDrop(c.__pid);if(MP.host)for(const o of MP.conns)if(o.open)try{o.send({t:'l',id:c.__pid})}catch(_){}}});
+ c.on('error',e=>mpSay('Connection error: '+(e&&e.type||e)))}
+function mpJoin(pid,code){const pr=new Peer();MP.peer=pr;MP.host=false;
+ pr.on('open',id=>{MP.id=id;const c=pr.connect(pid);mpConn(c);setTimeout(()=>{if(!c.open)mpSay('Could not reach room '+code.toUpperCase()+'. Check the code and try again.')},9000)});
+ pr.on('error',e=>mpSay('Multiplayer error: '+(e&&e.type||e)))}
+function mpStart(code){code=String(code||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(!code){mpSay('Type a room code first');return}
+ if(typeof Peer==='undefined'){mpSay('Multiplayer library did not load. Check your connection.');return}
+ if(MP.peer){try{MP.peer.destroy()}catch(_){}for(const k in MP.P)mpDrop(k);MP.conns=[];MP.id=null}
+ const pid='webslinger-vr-'+code,pr=new Peer(pid);MP.peer=pr;MP.host=true;
+ pr.on('open',id=>{MP.id=id;mpSay('Room '+code.toUpperCase()+' created. Friends join with the same code.')});
+ pr.on('connection',c=>mpConn(c));
+ pr.on('error',e=>{if(e&&e.type==='unavailable-id'){try{pr.destroy()}catch(_){}mpSay('Joining room '+code.toUpperCase()+'...');mpJoin(pid,code)}else mpSay('Multiplayer error: '+(e&&e.type||e))})}
+function mpStep(dt){const now=performance.now();MP.acc+=dt;
+ if(MP.id&&MP.conns.length&&MP.acc>.08){MP.acc=0;const m={t:'s',id:MP.id,n:MP.nm,x:+p.x.toFixed(2),y:+(p.y-1).toFixed(2),z:+p.z.toFixed(2),h:+hy.toFixed(3),a:FX.on?+FX.a.toFixed(2):0};for(const c of MP.conns)if(c.open)try{c.send(m)}catch(_){}}
+ for(const id in MP.P){const r=MP.P[id];if(now-r.seen>6000){mpDrop(id);continue}
+  const k=Math.min(1,dt*10),px=r.x,pz=r.z;r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;r.z+=(r.tz-r.z)*k;r.h+=ang(r.h,r.th)*k;
+  const g=r.H.g;g.position.set(r.x,r.y,r.z);g.rotation.y=r.h;g.rotation.x=r.fa;
+  const sp=Math.hypot(r.x-px,r.z-pz)/Math.max(dt,.001),w=Math.min(1,sp/8),t=now/1000;
+  r.H.l[0].rotation.x=Math.sin(t*9)*.7*w;r.H.l[1].rotation.x=-Math.sin(t*9)*.7*w;r.H.a[0].rotation.x=-Math.sin(t*9)*.6*w;r.H.a[1].rotation.x=Math.sin(t*9)*.6*w}}
+mpEl('mpn').value=MP.nm;mpEl('mpb').onclick=()=>{const e=mpEl('mpp');e.hidden=!e.hidden};
+mpEl('mpg').onclick=()=>{MP.nm=(mpEl('mpn').value||MP.nm).slice(0,14);mpStart(mpEl('mpc').value)};
+['mpc','mpn'].forEach(i=>mpEl(i).addEventListener('keydown',e=>e.stopPropagation()));
 /* ---------- loop ---------- */
 const clock=new THREE.Clock(),$=id=>document.getElementById(id),D=new THREE.Object3D();
-rd.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);
+rd.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);try{
  if(started){rig.rotation.y+=((K.ArrowLeft?1:0)-(K.ArrowRight?1:0))*1.8*dt;cam.rotation.x=THREE.MathUtils.clamp(cam.rotation.x+((K.ArrowUp?1:0)-(K.ArrowDown?1:0))*1.5*dt,-1.5,1.5);const I=pad(),vy0=v.y,g0=grounded;for(let s=0;s<2;s++)physics(dt/2,I);feel(dt,vy0,g0)}
- skyLight(dt);upStep(dt);skyU.tm.value+=dt;WT.forEach(t=>{t.offset.x+=dt*.012;t.offset.y+=dt*.007});rainStep(dt);cloudStep(dt);if(rainOn){sc.fog.far=Math.min(sc.fog.far,420);sc.fog.near=Math.min(sc.fog.near,8)}npcStep(dt);birdStep(dt);steamStep(dt);styleStep(dt);vrHud(dt);envStep(dt);robStep(dt);ringStep(dt);locStep(dt);beacM.opacity=Math.max(.3,lampM.opacity)*(Math.sin(performance.now()/1000*2.4)>.5?1:.04);adapt(dt);
+ skyLight(dt);upStep(dt);skyU.tm.value+=dt;WT.forEach(t=>{t.offset.x+=dt*.012;t.offset.y+=dt*.007});rainStep(dt);cloudStep(dt);if(rainOn){sc.fog.far=Math.min(sc.fog.far,420);sc.fog.near=Math.min(sc.fog.near,8)}npcStep(dt);birdStep(dt);steamStep(dt);styleStep(dt);vrHud(dt);envStep(dt);robStep(dt);ringStep(dt);mpStep(dt);locStep(dt);beacM.opacity=Math.max(.3,lampM.opacity)*(Math.sin(performance.now()/1000*2.4)>.5?1:.04);adapt(dt);
  for(let k=0;k<NC;k++){const c=cs[k];c.t+=c.s*dt;const Lm=c.ax?800:1400;if(Math.abs(c.t)>Lm)c.t=-Math.sign(c.t)*Lm;
   D.position.set(c.ax?c.t:c.lane,.8,c.ax?c.lane:c.t);D.rotation.y=c.ax?Math.PI/2:0;D.scale.set(1,c.h,c.l);D.updateMatrix();cars.setMatrixAt(k,D.matrix);D.position.y=1.5;D.updateMatrix();cabins.setMatrixAt(k,D.matrix);D.position.y=.85;D.updateMatrix();for(let n=0;n<4;n++){Tm.makeTranslation(n&1?.7:-.7,0,(n&2)?2.26:-2.26).premultiply(D.matrix);(((n&2)!==0)===(c.s>0)?hl:tl).setMatrixAt(k*2+(n&1),Tm)}for(let n=0;n<4;n++){Tm.makeTranslation(n&1?.92:-.92,-.45,(n&2)?1.45:-1.45).premultiply(D.matrix);wh.setMatrixAt(k*4+n,Tm)}}
  cars.instanceMatrix.needsUpdate=true;cabins.instanceMatrix.needsUpdate=true;hl.instanceMatrix.needsUpdate=tl.instanceMatrix.needsUpdate=wh.instanceMatrix.needsUpdate=true;
@@ -994,7 +1063,7 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);
  const dc=W.dc,n=w.n||WY,k=Math.min(1,age*8);dc.position.copy(w.a).addScaledVector(n,.05);dc.quaternion.setFromUnitVectors(Zv,n);dc.rotateZ(w.rot||0);dc.scale.setScalar(Math.min(3.4,1.2+len*.03)*Math.max(k,.001))}});
  const sp=v.length();if(wG){wG.gain.value=Math.min(.7,.03+(sp/60)**1.5*.8);wF.frequency.value=300+sp*25}
  $('spd').textContent=sp.toFixed(0);$('alt').textContent=(p.y-1).toFixed(0);$('wb').textContent=(webs[0]?1:0)+(webs[1]?1:0);$('tn').textContent=tension.toFixed(0)+' N';
- const spN=Math.min(1,sp/70);if(!rd.xr.isPresenting){const f=75+spN*24;cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}
+ }catch(e){const m=String(e&&e.message||e).slice(0,90);if(m!==window.__LE){window.__LE=m;try{toast.textContent='ERR: '+m;toast.style.opacity=1;msgT=6;console.log(e&&e.stack)}catch(_){}}}const spN=Math.min(1,v.length()/70);if(!rd.xr.isPresenting){const f=75+spN*24;cam.fov+=(f-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}
  if(PP.on&&!rd.xr.isPresenting){const _cx=cam.rotation.x,_fl=FX.on&&!TP.on;if(_fl)cam.rotation.x=_cx-FX.a;try{ppRender(spN)}catch(e){PP.on=false;rd.setRenderTarget(null)}if(_fl)cam.rotation.x=_cx}else{const _cx=cam.rotation.x,_fl=FX.on&&!TP.on&&!rd.xr.isPresenting;if(_fl)cam.rotation.x=_cx-FX.a;rd.render(sc,cam);if(_fl)cam.rotation.x=_cx}});
 </script>
 </body></html>
