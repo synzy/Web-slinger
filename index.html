@@ -1054,7 +1054,7 @@ mpEl('mpg').onclick=()=>{audio();AC&&AC.resume();micInit().then(()=>{if(MP.b)MP.
 /* ---------- voice chat: every player calls every other player directly, voices are positional ---------- */
 MP.V={};MP.mute=false;MP.ms=null;
 function micInit(){if(MP.mp)return MP.mp;
- MP.mp=(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}):Promise.reject(new Error('no mic api'))).then(st=>{MP.ms=st;mpSay('Mic on. Press M to mute.');return st}).catch(e=>{mpSay('Mic blocked ('+(e&&e.name||e)+'). You can hear others but they cannot hear you. Allow the microphone for this site and rejoin.');audio();const d=AC.createMediaStreamDestination();return d.stream});return MP.mp}
+ MP.mp=(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}):Promise.reject(new Error('no mic api'))).then(st=>{MP.ms=st;mpSay('Mic on. Press G to mute.');return st}).catch(e=>{mpSay('Mic blocked ('+(e&&e.name||e)+'). You can hear others but they cannot hear you. Allow the microphone for this site and rejoin.');audio();const d=AC.createMediaStreamDestination();return d.stream});return MP.mp}
 function mpMute(m){MP.mute=m;if(MP.ms)MP.ms.getAudioTracks().forEach(t=>t.enabled=!m);const b=mpEl('micb');if(b)b.textContent=m?'Mic: muted':'Mic: on';mpSay(m?'Muted':'Mic live')}
 function mpAttach(id,st,n){if(!AC){setTimeout(()=>mpAttach(id,st,n),400);return}
  const o=MP.V[id];if(o&&o.st===st)return;if(o&&o.pn){try{o.pn.disconnect()}catch(_){}}
@@ -1070,7 +1070,7 @@ function mpListen(){if(!AC)return;const L=AC.listener,q=cam.getWorldPosition(new
  if(L.positionX){L.positionX.value=q.x;L.positionY.value=q.y;L.positionZ.value=q.z;L.forwardX.value=f.x;L.forwardY.value=f.y;L.forwardZ.value=f.z;L.upX.value=u.x;L.upY.value=u.y;L.upZ.value=u.z}else{L.setPosition(q.x,q.y,q.z);L.setOrientation(f.x,f.y,f.z,u.x,u.y,u.z)}
  for(const id in MP.V){const o=MP.V[id],r=MP.P[id];if(!o.pn||!r)continue;const P=o.pn;if(P.positionX){P.positionX.value=r.x;P.positionY.value=r.y+1.7;P.positionZ.value=r.z}else P.setPosition(r.x,r.y+1.7,r.z)}}
 {const b=document.createElement('button');b.id='micb';b.textContent='Mic: on';b.style.cssText='position:fixed;right:12px;top:calc(140px + env(safe-area-inset-top,0px));padding:6px 12px;font-size:13px;background:rgba(11,16,32,.72);border:1px solid rgba(255,255,255,.25)';b.hidden=true;b.onclick=()=>mpMute(!MP.mute);document.body.appendChild(b);MP.b=b}
-addEventListener('keydown',e=>{if(e.code==='KeyM'&&MP.ms&&!/INPUT/.test(e.target.tagName))mpMute(!MP.mute)});
+addEventListener('keydown',e=>{if(e.code==='KeyG'&&MP.ms&&!/INPUT/.test(e.target.tagName))mpMute(!MP.mute)});
 
 /* ---------- shoreline foam along both quays ---------- */
 if(!QUEST){const foamM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide,uniforms:{tm:skyU.tm},
@@ -1116,13 +1116,24 @@ function orbStep(dt){if(!started)return;const tt=performance.now()/1000;
 /* ---------- soundtrack: a small procedural groove that speeds up with you (M to mute) ---------- */
 const MU={on:true,step:0,g:null};
 function musicStart(){if(!AC||MU.g)return;MU.g=AC.createGain();MU.g.gain.value=.6;MU.g.connect(AC.destination);setInterval(musicTick,150)}
-function musicTick(){if(!AC||!MU.on||!started||AC.state!=='running')return;
+function musicTick(){if(!AC||!MU.on||MU.cus||!started||AC.state!=='running')return;
  const CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],st=MU.step++%64,c=CH[(st>>4)&3],s=st&15,sp=Math.min(1,v.length()/50),now=AC.currentTime;
  const note=(n,d,g,type)=>{const o=AC.createOscillator(),e=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(n-69)/12);e.gain.setValueAtTime(g,now);e.gain.exponentialRampToValueAtTime(.0008,now+d);o.connect(e);e.connect(MU.g);o.start(now);o.stop(now+d+.02)};
  if(s%4===0)note(c[0]-24,.55,.06,'triangle');
  if(sp>.12||s%2===0)note(c[s%3]+12+((s&8)?12:0),.22,.014+.02*sp,'square');
  if(sp>.35&&s%2===1)puff(5000,.025+.03*sp,.05)}
-addEventListener('keydown',e=>{if(e.code==='KeyM')MU.on=!MU.on});
+addEventListener('keydown',e=>{if(e.code==='KeyM'){MU.on=!MU.on;if(MU.cus)MU.on?MU.el.play().catch(()=>{}):MU.el.pause()}});
+/* ---------- your own music: pick audio files or paste links; N = next track, M = pause/resume ---------- */
+MU.pl=[];MU.i=0;MU.el=new Audio();MU.el.volume=.6;
+function muPlay(i){if(!MU.pl.length)return;MU.i=(i+MU.pl.length)%MU.pl.length;const t=MU.pl[MU.i];MU.el.src=t.u;MU.cus=true;MU.on=true;MU.el.play().catch(()=>{});try{say('Now playing: '+t.n)}catch(_){}}
+MU.el.onended=()=>muPlay(MU.i+1);MU.el.onerror=()=>{if(MU.pl.length>1)muPlay(MU.i+1)};
+const muLinks=u=>u.split(/\s+/).filter(Boolean).map((x,i)=>({u:x,n:'Track '+(i+1)}));
+{const fi=document.createElement('input');fi.type='file';fi.accept='audio/*';fi.multiple=true;fi.hidden=true;document.body.appendChild(fi);
+ fi.onchange=()=>{const a=[...fi.files].map(f=>({u:URL.createObjectURL(f),n:f.name.replace(/\.[^.]+$/,'')}));if(a.length){MU.pl=a;muPlay(0)}};
+ UB('Music files',260,()=>fi.click());
+ UB('Music link',300,()=>{const u=prompt('Direct link(s) to audio files (mp3/ogg/m4a), separated by spaces');if(u){MU.pl=muLinks(u);try{localStorage.setItem('wsMusic',u)}catch(_){}muPlay(0)}})}
+addEventListener('keydown',e=>{if(e.code==='KeyN'&&MU.pl.length)muPlay(MU.i+1)});
+try{const u=localStorage.getItem('wsMusic');if(u){MU.pl=muLinks(u);addEventListener('pointerdown',()=>{if(MU.pl.length&&!MU.cus)muPlay(0)},{once:true})}}catch(_){}
 
 /* ---------- VR menu: left Y button (Quest keeps the real Menu button for itself) ---------- */
 let TSP=1.9;
