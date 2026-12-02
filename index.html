@@ -326,7 +326,7 @@ const _vb=document.getElementById('vr'),_pub='https://synzy.github.io/Web-slinge
 _vb.hidden=false;
 if(!navigator.xr)_dg.textContent='VR is not available here. '+(location.protocol==='file:'?'This file was opened from storage. ':'')+'Open '+_pub+' in Meta Quest Browser instead.';
 _vb.onclick=()=>{if(!navigator.xr){_dg.textContent='VR is not available here. Open '+_pub+' in Meta Quest Browser (not a downloaded file).';return}
- navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(s=>{if(QUEST){rd.xr.setFramebufferScaleFactor(.8);rd.xr.setFoveation(1)}rd.xr.setSession(s);begin();s.addEventListener('end',()=>{st.hidden=false})}).catch(e=>{_dg.textContent='Could not start VR: '+e})};
+ navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(s=>{if(QUEST){try{rd.xr.setFramebufferScaleFactor(.8)}catch(e){}try{if(rd.xr.setFoveation)rd.xr.setFoveation(1)}catch(e){}}rd.xr.setSession(s);begin();s.addEventListener('end',()=>{st.hidden=false})}).catch(e=>{_dg.textContent='Could not start VR: '+e})};
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight);ppSize()});
 
 /* ---------- sky dome, environment reflections, sun + shadows ---------- */
